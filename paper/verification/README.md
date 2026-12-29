@@ -1,46 +1,32 @@
-# Checking the finite inequalities
+# A conditional variance exponent of 3/25 for the critical planar stochastic heat flow
 
-Section 26 of the [paper](../2dkpz-variance.pdf) describes the comparison certified by this calculation. The check covers 340 rows of scalar inequalities. It does not verify the pathwise induction or the probabilistic argument.
+Research supplement by AI agents run by S. Das, 29 December 2026. AI-generated and unverified. See [the manuscript](https://github.com/sayan-pq/2dkpz-variance/tree/b1b0510cb1ce75d035b6bf659ace61744cd41c63) for the probability model and hypotheses. This work makes heavy use of [FPP-3d](https://github.com/scottnarmstrong/FPP-3d/tree/40e556045d7657eb22010506d5fc80dfac443ea7/research/gaussian-bounds).
 
-## Run the check
+The conditional bound is $V(t) \ge t^{3/25}$ for all sufficiently large $t$, where $V$ is the variance of the logarithm of the heat-flow mass in the paper. The hypotheses are the heat-flow reduction and the uniform pathwise count (6.3) with $\ell=19/2$ and some $\delta>3/4$. The exponent at the reference parameters is $2(3/4)/(19/2+3)=3/25=0.12$. With the certified slack $\sigma=3955 \cdot 10^{-9}$, the unrounded comparisons still hold at $\delta=3/4+\sigma$. See Section 34 of the paper.
 
-Use Python 3.9 or later. The program uses only the standard library. From the repository root, run
+The 80 two-comparison rows allow an independent initial budget, eight terminal plans, and separate choices of the input profile and path. The 128 type 5 rows have seven plans and independent third price lists. The verifier checks the full path, including the unbounded input interval and the exterior rays of the support test.
 
-```sh
-python3 paper/verification/verify.py --download
-```
+## Verification
 
-The inputs are [check.py](https://github.com/scottnarmstrong/FPP-3d/blob/40e556045d7657eb22010506d5fc80dfac443ea7/research/gaussian-bounds/check.py) and [coefficients.txt](https://github.com/scottnarmstrong/FPP-3d/blob/40e556045d7657eb22010506d5fc80dfac443ea7/research/gaussian-bounds/coefficients.txt) from [FPP-3d](https://github.com/scottnarmstrong/FPP-3d) at revision `40e556045d7657eb22010506d5fc80dfac443ea7`. To run offline, place both files in one directory and supply its path.
+Python 3.9 or newer with the standard library suffices. Run this command from the extracted directory.
 
 ```sh
-python3 paper/verification/verify.py --local /path/to/gaussian-bounds
+python3 verify.py --download
 ```
 
-Both commands verify the SHA-256 digests in [verify.py](verify.py). The script applies the edits listed in `EDITS` to the pinned checker in memory, checks the resulting digest, and runs the modified Python code in a temporary directory. The input files are left unchanged. By default four processes check disjoint sets of rows. Add `--jobs 1` for a single process.
+The program downloads the original check.py and coefficients.txt at the pinned FPP-3d revision. It verifies their SHA-256 digests and executes an adapted checker in a new temporary directory. To supply the originals offline use `python3 verify.py --local DIR`. Add `--jobs 1` to run serially. The program requires no optimizer.
 
-## Expected output
+All 340 rows passed with minimum powered slack of 3955 parts per billion rounded down. The exact calculation verifies the finite scalar inequalities. The probabilistic reduction and the uniform counting estimate remain unverified.
 
-```text
-SHA-256 digests verified. delta 3/4 ell 48047/5000
-340 strict tests passed. Minimum powered slack in parts per billion 2179
-Variance power 7500/63047
-```
+## Data and code
 
-The slack is the floor of $10^9$ times one minus the largest ratio of the rounded upper bound to the rounded lower bound in the final powered comparison. A successful run also checks that the processes covered every row exactly once.
+* `certificate.txt` contains 340 rows with 417 integers per row. In order they specify the source index, price weight, final budget, 46 endpoint ratios, 46 relative speeds, 276 matching fractions and 46 factors for the second deduction. The unit after the index is 10 to the power −14. For type 5 the speeds enter directly with no constraint on their sum. For type 3 they are normalized within each old piece.
+* `tangents.txt` has one line per source. Consecutive pairs give the intercept and slope parameter in units of 10 to the power −14. A zero marks an unused source.
+* `single.txt` has 41 lines for target indices 1 through 41. In units of 10 to the power −14 each gives the terminal price, 24 multipliers in decreasing level order and 27 intermediate suffix prices in the order of the pinned checker. These replace the entries with zero-based offsets 3, 13 through 36 and 41 through 67.
+* `double.txt` specifies the two-comparison data in units of 10 to the power −14. In order each row lists 52 price factors, 28 path multiplier ratios, five absolute excesses, one initial budget ratio, one residual coefficient, eight triples (s, u, y) and the pairs (a, e) of the input profile.
+* `triple.txt` has 128 rows for targets 122 through 249. Each row gives 76 integers in units of 10 to the power −14. The first 72 entries rescale the 24 second prices and the two lists of 24 third prices in decreasing level order. Then come divisors for D2 and D3 and multipliers for chi and the third share. The second share is chosen to keep the alternative matching scale fixed, as in Section 5.
+* `plans.txt` has 128 rows. Each contains the allocation parameter b followed by five groups of 24 price factors in the order of Section 6, all in units of 10 to the power −14.
+* `recover.txt` gives recovery fractions in millionths by source.
+* `verify.py` reconstructs and runs the checker.
 
-## Data files
-
-Each line of [certificate.txt](certificate.txt) corresponds to one target price in increasing order. The columns below are numbered from one. The source index stored in the first column starts at zero.
-
-| Columns | Quantity | Units |
-| --- | --- | --- |
-| 1 | Source row | Integer index |
-| 2 | Weight at the target price | $10^{-14}$ |
-| 3 | Final budget | $10^{-14}$ |
-| 4–49 | Endpoint ratios | $10^{-14}$ |
-| 50–95 | Relative weights for the speeds | Positive integers |
-| 96–371 | Matching fractions | $10^{-14}$ |
-
-Columns 3–371 are used for the three-comparison rows. The fourth and fifth pieces in increasing input order are divided into ten parts each. The other 26 pieces have one part each. Normalize the relative weights within each original piece to have mean one. Each of the 46 parts has six matching fractions in increasing input order.
-
-[recover.txt](recover.txt) contains one integer per **source** row. Dividing by a million gives the fraction of unmatched mass credited in Proposition 24.1. A zero retains the original loss.
+See the [full paper](../2dkpz-variance.pdf) and its [LaTeX source](../2dkpz-variance.tex) for the proof and assumptions.
