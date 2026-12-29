@@ -1,4 +1,4 @@
-# A conditional 3/25 variance bound for the critical planar stochastic heat flow
+# A variance lower bound for the stochastic heat flow
 
 [Paper (PDF)](paper/2dkpz-variance.pdf) · [LaTeX source](paper/2dkpz-variance.tex) · [Offline verification](paper/verification/)
 
@@ -43,14 +43,14 @@ This work makes heavy use of ideas from [scottnarmstrong/FPP-3d](https://github.
 
 ## How to cite
 
-The following entry identifies the earlier public manuscript of 28 December. The local revision dated 29 December contains the updated finite calculation.
+The following entry identifies the revised manuscript dated 29 December 2026.
 
 ```bibtex
 @misc{ai-2dkpzvar,
   author       = {{AI-generated text, unverified}},
-  title        = {A variance lower bound for the critical planar stochastic heat flow},
+  title        = {A variance lower bound for the stochastic heat flow},
   howpublished = {\url{https://github.com/sayan-pq/2dkpz-variance}},
-  note         = {Produced with AI agents run by S. Das. Version of 28 December 2026},
+  note         = {Produced with AI agents run by S. Das. Version of 29 December 2026},
   year         = {2026}
 }
 ```
