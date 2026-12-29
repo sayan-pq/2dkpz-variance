@@ -39,7 +39,7 @@ All numerical inputs are included. The [verification guide](paper/verification/R
 
 ## Acknowledgment
 
-This work makes heavy use of ideas from [scottnarmstrong/FPP-3d](https://github.com/scottnarmstrong/FPP-3d), particularly the methods for changing paths, recording their past and counting repeated changes. The comparison argument and Python verifier adapt the [pathwise comparison and checker](https://github.com/scottnarmstrong/FPP-3d/tree/40e556045d7657eb22010506d5fc80dfac443ea7/research/gaussian-bounds). The original coefficient table is included with its provenance.
+This paper draws heavily on the AI-generated research in Scott Armstrong’s [FPP-3d project](https://github.com/scottnarmstrong/FPP-3d). In particular, we use its methods for changing paths, recording their past and counting repeated changes. The comparison argument and Python verifier adapt the [pathwise comparison and checker](https://github.com/scottnarmstrong/FPP-3d/tree/40e556045d7657eb22010506d5fc80dfac443ea7/research/gaussian-bounds). The original coefficient table is included with its provenance.
 
 ## How to cite
 
