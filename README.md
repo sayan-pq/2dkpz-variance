@@ -24,10 +24,10 @@ $$
 
 This is a lower bound on the **variance exponent**. The corresponding lower bound on the standard deviation exponent is $3750/63047$.
 
-## What the paper derives
+## How the proof works
 
-- **From path counts to variance** (Sections 1–7). A counting estimate with parameters $\delta$ and $\ell$ gives any variance power below $\min\{1/4,2\delta/(\ell+3)\}$. The original estimate in [Theorem B of the FPP-3d note](https://github.com/scottnarmstrong/FPP-3d/blob/40e556045d7657eb22010506d5fc80dfac443ea7/research/gaussian-bounds/repeated.tex) gives $19/160$.
-- **The starting estimate** (Sections 8–18). The proposed argument first derives a lower bound of $t^{1/49}$. This makes it possible to choose scales where the fluctuations dominate logarithmic errors.
+- **From path counts to variance** (Sections 1–7). If the variance grows too slowly, [counting changes along a path](https://github.com/scottnarmstrong/FPP-3d/blob/40e556045d7657eb22010506d5fc80dfac443ea7/research/gaussian-bounds/repeated.tex) and predicting the path from its past give incompatible bounds on the same quantity. The counting parameters determine the variance exponent.
+- **Choosing the scales** (Sections 8–18). Lemma 8.1 shows that the normalized fluctuations of the pinned field are unbounded along a sequence of powers of two. Section 2 uses these scales to obtain a limiting random field with positive variance.
 - **The tested KPZ height** (Section 19). The variance bound carries over to the centered flat height integrated against a fixed smooth, compactly supported test of nonzero integral.
 - **The stronger count** (Sections 20–26). The argument reuses comparisons at higher prices, recovers part of the unmatched input, and varies the deductions within a level. The arithmetic check uses $\delta=3/4$ and $\ell=48047/5000$. The strict margin in the finite tests is used to increase $\delta$ slightly and obtain the displayed exponent.
 

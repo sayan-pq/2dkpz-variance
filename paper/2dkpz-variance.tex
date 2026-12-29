@@ -79,8 +79,8 @@
 \title[Variance of the critical planar stochastic heat flow]
   {A variance lower bound for the\\critical planar stochastic heat flow}
 \author{AI-generated text, unverified}
-\date{28 December 2026}
-\thanks{Produced with AI agents run by S.~Das. \href{https://github.com/sayan-pq/2dkpz-variance}{\texttt{github.com/sayan-pq/2dkpz-variance}}.}
+\date{28 December 2026, focused version}
+\thanks{Produced with AI agents run by S.~Das. \href{https://github.com/sayan-pq/2dkpz-variance/tree/84f0874f479935d8bf5b8e9f7e92cbc76c50cf7f/paper/verification}{Arithmetic verification files}.}
 \keywords{Stochastic heat flow, two-dimensional KPZ equation, directed polymers}
 
 \begin{document}
@@ -116,27 +116,21 @@ Let $g_s^x(y)=(2\pi s)^{-1}\exp(-|y-x|^2/(2s))$, $g_s=g_s^0$. For the critical p
  \flow^0_{u,v}(f,h)=\iint f(x)h(y)\flow^0_{u,v}(\dd x,\dd y),\qquad
  Y_t=\log\flow^0_{1,t}(g_1,1),\quad V(t)=\var Y_t .
 \]
-\begin{theorem}[Conditional variance bounds]\label{ten}
-Assume the uniform pathwise estimate \eqref{rec10} for systems satisfying the hypotheses in Section~\ref{countnew}. If its parameters are $\delta,\ell>0$, then for each
+\begin{theorem}[Variance lower bound]\label{ten}
+Assume the uniform pathwise counting estimate \eqref{rec10} under the hypotheses of Section~\ref{countnew}, with $\ell=48047/5000$ and some $\delta>3/4$. Then, for every sufficiently large real $t$,
 \[
-                  0<a<\min\left\{\frac14,\frac{2\delta}{\ell+3}\right\}
+               V(t)\ge t^\alpha,\qquad
+               \alpha=\frac{7500}{63047}\approx 0.11895887.
 \]
-one has $V(t)\ge t^a$ for all sufficiently large real $t$. In particular,
-\begin{enumerate}
-\item the estimate in \cite[Theorem B]{pathwise} gives $a=19/160$,
-\item the strengthened estimate proposed in Sections~\ref{matching}--\ref{arith}, with $\ell=48047/5000$ and some $\delta>3/4$, gives
-\[
-              a=\frac{7500}{63047}\approx 0.11895887.
-\]
-\end{enumerate}
-The same lower bounds hold for the variance of the tested, centered flat critical KPZ height with any smooth compactly supported test of nonzero integral.
+The same bound holds for the variance of the centered flat critical KPZ height tested against any fixed real $\phi\in C_c^\infty(\R^2)$ with $\int\phi\ne0$.
 \end{theorem}
-\noindent The second assertion uses a stronger counting input than the first. The corresponding lower exponents for the standard deviation are $19/320$ and $3750/63047$. Corollary~\ref{height} gives the transfer to the tested height. Section~\ref{newend} explains the consequence for shrinking spatial averages of the covariance kernel.
+
+Sections~\ref{matching}--\ref{arith} propose a proof of the counting estimate at the required parameters. The finite calculation is one part of that argument. Theorem~\ref{ten} states explicitly the counting input needed for the probabilistic implication.
 
 \subsection{The balance of powers}
 If the variance grows too slowly, one can choose scales where a limiting random cost has small fluctuations. Changing the environment at many locations on a minimizing path then produces an unusually low cost. Counting the possible inputs to each output forces many paths to have a common past. A variance estimate from prediction bounds the probability of such agreement in the opposite direction. The power comes from reconciling these two estimates.
 
-Suppose $V(t)\le4t^a$ along an unbounded integer sequence. For $\gamma$ slightly larger than $a/2$, Sections~\ref{choose}--\ref{change} construct a limiting random cost $Z_T$ with fluctuations at most of order $T^\gamma$. Each of $h$ changes saves at least a fixed amount. When $h$ is a sufficiently large multiple of $T^\gamma$, typical inputs give rare outputs.
+Fix $a$ slightly larger than $\alpha$ and suppose $V(t)\le4t^a$ along an unbounded integer sequence. For $\gamma$ slightly larger than $a/2$, Sections~\ref{choose}--\ref{change} construct a limiting random cost $Z_T$ with fluctuations at most of order $T^\gamma$. Each of $h$ changes saves at least a fixed amount. When $h$ is a sufficiently large multiple of $T^\gamma$, typical inputs give rare outputs.
 
 There are $N\ge T/(\log T)^C$ positions. A record of the past and a path label at one position has reference mass at most $F\le T^{1+\gamma}(\log T)^C$. Let $B$ sum the integrals of the squared record densities of the good inputs. The two key estimates are
 \[
@@ -144,15 +138,19 @@ There are $N\ge T/(\log T)^C$ positions. A record of the past and a path label a
         \qquad
         \underbrace{B\le C\var Z_T\le C T^{2\gamma}}_{\text{prediction in Section~\ref{newend}}}.
 \]
-They conflict if $(\ell+3)\gamma<\delta$. With $\delta=3/4$ the source gives $\ell<183/19$. The strict inequality leaves room to take $\gamma>19/320$.
+The two inequalities give $1\le C(\log T)^C T^{(\ell+3)\gamma-\delta}$. We can choose $a$ and $\gamma$ with $\alpha/2<a/2<\gamma<\delta/(\ell+3)$, contradicting this inequality. Indeed,
+\[
+         \frac{\alpha}{2}=\frac{3/4}{\ell+3}<\frac{\delta}{\ell+3}.
+\]
+This is where the variance exponent is determined.
 
 \subsubsection*{Status}
-This is an unreviewed research argument. We reran the cited integer checker. It verifies the finite scalar inequalities. The abstract counting proof and the application to the heat flow, including the variational limit, path changes and prediction estimate, require independent mathematical review.
+This is an unreviewed research argument. The computer verification in Section~\ref{arith} checks all 340 rows of finite scalar inequalities. The abstract counting proof and the application to the heat flow, including the variational limit, path changes and prediction estimate, require independent mathematical review.
 
 \subsection{How the proof fits together}
-Sections~\ref{choose}--\ref{newend} give the improvement. The remainder supplies its starting estimates. The three inputs to the first part are as follows.
+Sections~\ref{choose}--\ref{newend} give the deduction from the counting estimate. They rely on the following three facts about the heat flow.
 \begin{enumerate}
-\item Theorem~\ref{main} gives $V(t)\ge t^{1/49}$ eventually. A positive power is needed to find scales where the fluctuations dominate logarithms.
+\item Lemma~\ref{main} provides arbitrarily large dyadic scales at which the centered pinned field exceeds the cutoff used in Section~\ref{choose}. Its proof uses prediction at finite times and is independent of the limiting field.
 \item Section~\ref{pinsec} compares the fluctuations with a norm of the log mass smoothed at both ends. Its proof supplies compactness estimates. Lemma~\ref{cost} bounds the cost of erasing a bounded time interval.
 \item The flow is the joint limit of positive Brownian path weights driven by spatially smoothed white noise with a nonnegative compactly supported mollifier. Disjoint time intervals have independent inputs. Section~\ref{framework} gives the normalization, the change of slope identity and the composition rules.
 \end{enumerate}
@@ -162,30 +160,18 @@ At positive temperature improving one path can have a very small effect on the s
 At a marked slot we keep the field through the center, together with a label identifying the crossing. Two paths with a common past and label must meet in an earlier time interval. This recovers their common initial path. The next unit of the field remains independent of the recorded field, although the label can depend on that unit. Its conditional probability squared measures agreement of two independent futures. A local event in the next unit offers a saving on every path corresponding to the label. Testing the minimum against such events bounds the sum of the squares by the variance. Section~\ref{test20} works in the original probability space throughout.
 
 \subsubsection*{Choosing the powers}
-Write $a$ for the target variance power. For a counting estimate with parameters $\delta,\ell>0$, choose
+To absorb fixed multiplicative constants when passing to the tested height, work with an auxiliary $a$ just above $\alpha$. Choose
 \begin{equation}\label{powers19}
- 0<a<\min\left(\frac14,\frac{2\delta}{\ell+3}\right),\qquad
+ \alpha<a<\min\left(\frac14,\frac{2\delta}{\ell+3}\right),\qquad
  \frac a2<\gamma<\min\left(\frac18,\frac{\delta}{\ell+3}\right),\qquad
  0<b<\min\left(\frac1{98},\gamma-\frac a2\right).
 \end{equation}
-The bound on $b$ uses the preliminary power and removes a cutoff in Section~\ref{choose}. The upper bound on $\gamma$ gives the final contradiction. For the first case in Theorem~\ref{ten} take $a=19/160$. The choice is possible because
-\[
-             \frac{2(3/4)}{\ell+3}>\frac{2(3/4)}{183/19+3}=\frac{19}{160}.
-\]
-An explicit value of $\ell$ is unnecessary for this conclusion.
-
-\subsubsection*{Additional calculation}
-Section~\ref{perturb} uses the numerical margin in the finite test of \cite{pathwise}. Assuming that test is sufficient and its rounding bounds hold, we obtain
-\[
-        V(t)
-        \ge t^{712519/6000000}\qquad\text{for all sufficiently large }t.
-\]
-This quantitative extension uses more information than the statement of Theorem B. The proof of Theorem~\ref{ten} can skip Section~\ref{perturb}.
+The small exponent $b$ has two roles. The inequality $b<\gamma-a/2$ prevents the selected scale from being too close to $t$. The condition $b<1/98$ allows the contradiction in Lemma~\ref{main}. Once that lemma is available, only $b>0$ and $b<\gamma-a/2$ enter the scale selection. In particular, $1/98$ does not enter the formula for $\alpha$.
 
 \subsection{Relation to earlier work}
 We make heavy use of ideas from \href{https://github.com/scottnarmstrong/FPP-3d}{\emph{FPP-3d}}, especially its arguments for changing paths, recording their past and counting repeated changes. The numerical work adapts the comparison scheme, coefficient table and checker in \cite{pathwise}. We give the revision and describe the changes in Section~\ref{arith}.
 
-Theorem B of the FPP-3d note \emph{A pathwise comparison for changes along a geodesic}~\cite{pathwise} concerns finite lists of changes and records. Sections~\ref{countnew}--\ref{newend} explain the application. Related ideas come from \emph{Cuts}, \emph{Budget}, \emph{Relays}, \emph{Switches}, \emph{Delta}, \emph{Braids} and \emph{Pulses}~\cite{cuts,budget,relays,switch,delta,braid,pulse}. The heat-flow argument begins from the preliminary bound in Section~\ref{intro}.
+Theorem B of the FPP-3d note \emph{A pathwise comparison for changes along a geodesic}~\cite{pathwise} concerns finite lists of changes and records. Sections~\ref{countnew}--\ref{newend} explain the application. Related ideas come from \emph{Cuts}, \emph{Budget}, \emph{Relays}, \emph{Switches}, \emph{Delta}, \emph{Braids} and \emph{Pulses}~\cite{cuts,budget,relays,switch,delta,braid,pulse}. Sections~\ref{intro}--\ref{finish} supply the scale-selection lemma and the pinned estimates. Section~\ref{tested} compares the log mass to the tested height.
 
 \section{Selecting a scale and taking the variational limit}\label{choose}
 Write $\kin_s(x,y)=|x-y|^2/(2s)$ and use $\pN{X}=\inf\{a>0:\E\exp(|X|/a)\le2\}$. This is a norm. A maximum of $m$ variables with norm at most one has norm at most $C\log(2+m)$ by a union bound. With the exponents of \eqref{powers19} set
@@ -221,9 +207,9 @@ Use $d_m=1$ if there is no such witness. Whenever $m$ is used as an index of $d_
  \sup_{m\le t}d_m\le C_b(1+\sqrt{V(t)}),\qquad
  1+\sqrt{V(m)}\le C d_m m^b .
 \end{equation}
-Here the second assertion uses only the last flat-end comparison of that section. The norm on the indicated box is at most $2d_m m^b$ by testing $2d_m$. More generally, if $d\ge d_m$ is real the box at $d$ has norm at most $2d m^b$, by taking the next strictly larger dyadic power. In particular $d_m\to\infty$ by Theorem~\ref{main} and $b<1/98$.
+Here the second assertion uses only the last flat-end comparison of that section. The norm on the indicated box is at most $2d_m m^b$ by testing $2d_m$. More generally, if $d\ge d_m$ is real the box at $d$ has norm at most $2d m^b$, by taking the next strictly larger dyadic power. We need to ensure that $d_m$ comes from a genuine fluctuation at the selected scale. The convention $d_m=1$ alone cannot do this.
 
-Let $R$ run through large powers of two. Choose $t$ from the assumed sequence so large relative to $R$ that
+By Lemma~\ref{main}, choose dyadic $R\to\infty$ such that $d_R\to\infty$. For each such $R$ choose $t$ from the assumed sequence so large relative to $R$ that
 \[
  C_b(1+2t^{a/2})\left(\frac{t}{R\log t}\right)^{b-\gamma}<1,
 \]
@@ -232,7 +218,7 @@ Take $t/\log t>R$. Maximize $d_m\min(1,(m/R)^{b-\gamma})$ over the powers of two
 \begin{equation}\label{envel}
  d_m m^b\le Q B(m/n)\quad (4\le m\le t,\ m\text{ a power of two}).
 \end{equation}
-In fact all candidates $m\ge t/\log t$ have weighted value less than one by \eqref{dbound}, whereas the comparison value $d_R$ tends to infinity. This gives $n\to\infty$ and $t/n\to\infty$ together. For \eqref{envel} the weight $a(u)=\min(1,(u/R)^{b-\gamma})$ is nonincreasing, while $u^{\gamma-b}a(u)$ is nondecreasing. Thus $a(n)/a(m)\le\max(1,(m/n)^{\gamma-b})$. In particular $\log n=o(Q)$ and $Q$ is at most polynomial in $n$ by the rough bound preceding \eqref{recordbox}. Let $w_n=\sqrt{nQ}$.
+In fact all candidates $m\ge t/\log t$ have weighted value less than one by \eqref{dbound}, whereas the comparison value $d_R$ tends to infinity. The maximizing value is at least $d_R$, so $d_n\ge d_R\to\infty$. Since $d_m$ is finite for each fixed $m$, we obtain $n\to\infty$ and $t/n\to\infty$. In particular $d_n>1$ eventually, so it satisfies the defining norm inequality. After division by $Q$ this gives a centered supremum of norm at least one. At the same time $Q\ge n^b$ makes the logarithmic errors negligible. For \eqref{envel} the weight $a(u)=\min(1,(u/R)^{b-\gamma})$ is nonincreasing, while $u^{\gamma-b}a(u)$ is nondecreasing. Thus $a(n)/a(m)\le\max(1,(m/n)^{\gamma-b})$. In particular $\log n=o(Q)$ and $Q$ is at most polynomial in $n$ by the rough bound preceding \eqref{recordbox}. Let $w_n=\sqrt{nQ}$.
 
 \subsection{Convergence on dyadic intervals}
 For fixed dyadic times $u<v$ consider the cost
@@ -520,7 +506,7 @@ We verify availability in the renewed environment. The unchanged portions of $[-
 Sum the lower probabilities for fixed labels. In the resulting field at most $C H^8$ labels can qualify by condition 4. Thus the mean probability of availability over $i$ is bounded below by a positive constant independent of $T$. Choose one residue class modulo $40W$ with at least this average. It gives $m\asymp T/W$ slots. With probability at least a fixed $c>0$, \eqref{globalnew} holds and at least $cm$ of them are available, by boundedness of the fraction and the high probability of \eqref{globalnew}.
 
 \section{Counting changes with conditional label probabilities}\label{countnew}
-Here we state the abstract estimate, then examine how the finite computation in its proof controls the exponent.
+We specify the counting hypothesis of Theorem~\ref{ten} and the bounds needed to apply it. Sections~\ref{matching}--\ref{arith} address the counting hypothesis separately.
 \subsection{The counting statement}
 Consider a standard Borel space with a finite measure $(X,\mu)$ and $N$ ordered positions. Each position has a finite list of possible changes. A prescription specifies one item at each of $h$ distinct positions. It acts by a measurable measure-preserving injection on its domain of availability. Write $V_I^h(U)$ for the union of the outputs from $U$ over available prescriptions in $I$.
 
@@ -543,14 +529,14 @@ We also write $w_j(f)$ on $X$ for its composition with $\pi_j$. Suppose $0\le f\
 \end{equation}
 The second property holds if eligibility on ready inputs is known from the record and the prescription acts by a measure-preserving injection on the eligible records. Indeed, pushing the input measure on any such set of records forward gives a measure dominated by the output measure there. We use the properties also for subcollections of prescriptions.
 
-\subsubsection*{External counting estimate}
+\subsubsection*{The counting hypothesis}
 Let $I$ be the full block and let $U$ be a set of ready inputs. The estimate we use is the following inequality for each integer $h\ge1$.
 \begin{equation}\label{rec10}
  \mu(U)\le C_{\rm rec}\left(\mu(V_I^h(U))
      + \left(\frac{F h^{\ell}}{N^{1+\delta}}
        \sum_{j=1}^N B_j(\ind_U)\right)^{1/2}\right).
 \end{equation}
-Here $C_{\rm rec}$ depends only on $c_0$ and fixed numerical data. The parameters in Theorem B are $\delta=3/4$ and some fixed $\ell<183/19$. Its $H,b$ correspond to $F,\delta$ here. The symbol $b$ in Section~\ref{choose} is a separate small-scale exponent.
+Here $C_{\rm rec}$ depends only on $c_0$ and fixed numerical data. We need $\ell=48047/5000$ and some $\delta>3/4$. The symbols $H,b$ of \cite{pathwise} correspond to $F,\delta$ here. The symbol $b$ in Section~\ref{choose} is a separate small-scale exponent.
 
 A measurable injection between the Borel sets in use is a measurable bijection onto its image. With completed sets we can first restrict to Borel representatives of full measure. Fractional interval endpoints in the source allow subcollections of the prescriptions, which is why \eqref{liftnew} includes them. Section~\ref{newend} checks the hypotheses for the heat flow.
 \subsubsection*{A sufficient set of estimates}
@@ -560,81 +546,6 @@ For a given $a$, suppose a sequence with $V(t)\le4t^a$ produces such systems at 
  h\le C T^\gamma,\qquad \sum_j B_j(\ind_U)\le C T^{2\gamma}.
 \]
 Then \eqref{rec10} forces $\delta\le(\ell+3)\gamma$ by squaring, taking logarithms and dividing by $\log T$. This implication isolates the estimates that must be justified for the heat flow.
-
-\subsection{How much the numerical margin permits}\label{perturb}
-This subsection is optional. It uses the general finite criterion in \cite[Sections 6--7]{pathwise}, including its proof of sufficiency and the interpretation of the integer rounding. We give the argument for changing the exponent here.
-
-\subsubsection*{What was computed}
-Keep $\ell=183/19$ fixed. For $\delta_0=3/4$ write $r_0=2/(2+\delta_0)=8/11$. With $P_r(x_1,\ldots,x_m)=(\sum_i x_i^r)^{1/r}$, the strict test at a price $\lambda$ in the source is
-\[
-      L_r=P_r(c_1,c_2,c_3)<D,\qquad D=U_*\rho(\lambda)>0 .
-\]
-The $c_i$ may themselves involve $P_r$. In the source code, \texttt{total} bounds $L_{r_0}^{r_0}$ from above and \texttt{bound} bounds $D^{r_0}$ from below, both in units of $10^{-16}$. At revision \texttt{40e556045d76}, \texttt{check.py} takes the largest rational ratio \texttt{total/bound} over all rows and reports the floor of $10^9$ times one minus that ratio. The rerun gave
-\[
-\begin{array}{c|rrrrrr|r}
-  \text{Row type}&1&2&3&4&5&6&\text{Total}\\ \hline
-  \text{Rows checked}&42&0&107&0&111&80&340
-\end{array}
-\qquad
- \left(\frac{L_{r_0}}D\right)^{r_0}
-   \le S:=1-\frac{11729}{10^9}.
-\]
-The exponent $r_0$ on this ratio is important.
-
-\subsubsection*{Dependence on the power}
-Hold the prices, their weights, the size fractions and the remaining finite data fixed. In the substitutions in Section 6 of the source the size powers use $\ell/2$. Thus the scalar coefficients before length allocation are fixed. The power $r=2/(2+\delta)$ enters through how the interval lengths are divided. The length rule divides an interval in proportions $x_i^r/\sum_j x_j^r$, replacing its coefficients by $P_r(x)$. We must redo these divisions when $r$ changes. The separate condition $V_*\le U_*\lambda$ and the price restrictions are unchanged.
-
-The expressions in the source after substitution can be listed explicitly. Let $M(u)=k_1+u$ in the ordinary case and $M(u)=\max\{k_1+u,\chi u\}$ in the variants with two choices. All the letters $a_i,k_i,\chi$ below are nonnegative and independent of $r$. In the single comparison case $a_2$ includes the terminal maximum. The other two lines include the two-choice formulas of Section 4 of the source.
-\[
-\begin{array}{c|l}
-\text{Comparisons}& L_r \\ \hline
-1 & P_r(a_0,a_1,a_2)\\
-2 & P_r(a_0,a_1,M(P_r(a_2,k_2)))\\
-3 & P_r(a_0,a_1,M(P_r(a_2,k_2+P_r(a_3,k_3))))
-\end{array}
-\]
-For example, the innermost division on the last line is between the last two intervals. The charge on their union has coefficient $k_2$ in addition to the cost of this division. This explains the ordinary addition inside the next $P_r$.
-
-\begin{lemma}[Changing the length exponent]\label{width}
-Give each constant width one. For nonnegative linear combinations and maxima take the maximum of the child widths. For $P_r$ take their sum. Let $E_r$ be an expression built this way from nonnegative constants and let $n$ be its width. For $0<r'<r$ and $\eta=1/r'-1/r$,
-\[
-                              E_{r'}\le n^\eta E_r .
-\]
-\end{lemma}
-\begin{proof}
-Proceed from the constants outwards. The assertion passes through sums with fixed nonnegative coefficients and maxima by monotonicity and homogeneity. At a $P_r$ operation let $x_i$ be the old child values and $n_i$ their widths. By induction and then H\"older's inequality with conjugate exponents $1/(\eta r')$ and $r/r'$,
-\[
- E_{r'}\le\left(\sum_i n_i^{\eta r'}x_i^{r'}\right)^{1/r'}
-        \le\left(\sum_i n_i\right)^\eta
-              \left(\sum_i x_i^r\right)^{1/r}.
-\]
-The proof also applies when both powers are below one.
-\end{proof}
-
-\subsubsection*{An explicit perturbation}
-The three lines in the table have widths $3,4,5$. In particular adding $k_2$ to the innermost term leaves its width at two. Take
-\[
- \delta_1=\frac34+\frac1{50000}=\frac{37501}{50000},
- \qquad r_1=\frac{2}{2+\delta_1},\qquad
- \frac1{r_1}-\frac1{r_0}=\frac1{100000}.
-\]
-Lemma~\ref{width} and the powered ratio bound give, uniformly over all rows,
-\[
-          \frac{L_{r_1}}D
-            \le 5^{1/100000} S^{11/8}<1 .
-\]
-Raising to the power $100000$ reduces the last inequality to the integer comparison
-\[
-           5\cdot 999988271^{137500} < 10^{9\cdot137500}.
-\]
-This can be checked in Python by \texttt{5*999988271**137500 < 10**1237500}. Thus all the strict length tests still hold. Under the finite criterion of \cite[Section 6]{pathwise} this gives \eqref{rec10} with $\delta_1$ and $\ell=183/19$. In fact the upper bound $5^{(\delta-\delta_0)/2}S^{11/8}$ is continuous in $\delta$ and strictly below one at $\delta_1$. Some $\delta>\delta_1$ works as well.
-
-\subsubsection*{Checking the scales}
-At $\delta_1$ one explicit choice for $a=19/160$ is
-\[
-  \gamma=\frac{19}{320}+\frac{1}{1200000},\qquad b=\frac1{2400000}.
-\]
-Then $\gamma-b-a/2=1/2400000$ and $(\ell+3)\gamma-\delta_1=-9/950000$. These signs explain why even such a small improvement in the count suffices. Section~\ref{newend} also applies the strict improvement beyond $\delta_1$.
 
 \section{Recovering the past and proving the bound}\label{newend}
 The record must be stable under later changes. Simply recording the position at a specified time would not ensure this. We reserve some available slots for identifying the past, using the marker construction of \emph{Switches}~\cite[Section 6]{switch}.
@@ -739,19 +650,13 @@ The exponent is strictly negative by \eqref{powers19}. This excludes the assumed
 \[
                   \sqrt{V(t)}\ge 2n^{a/2}-C\ge t^{a/2}
 \]
-eventually. For the first case take $a=19/160$, $\delta=3/4$ and $\ell<183/19$ as in \cite[Theorem B]{pathwise}. For the second case take $a=7500/63047$, $\ell=48047/5000$ and $\delta>3/4$ as in Section~\ref{arith}. The next paragraph gives the tested statement.
-\end{proof}
-
-\subsubsection*{Multiplicative constants and the tested height}
-For each fixed $a$ strictly inside the range in \eqref{powers19} one can apply the argument with a slightly larger power $a'$ in that range. Thus $V(t)/t^a\to\infty$. Corollary~\ref{height} compares the standard deviation of the tested height to $\sqrt{V(t)}$ times the absolute integral of the test, with bounded error. This proves the asserted lower bound for every such test of nonzero integral.
-
-\subsubsection*{With the additional numerical input}
-Section~\ref{perturb} gives a count for some $\delta>\delta_1=37501/50000$ at $\ell=183/19$. Thus
+eventually. As $a>\alpha$, this gives $V(t)/t^\alpha\to\infty$. Write $H_t^0(\phi)$ for the tested height of Section~\ref{tested}. Corollary~\ref{height} gives
 \[
-      a_1=\frac{2\delta_1}{\ell+3}=\frac{712519}{6000000}
-          <\frac{2\delta}{\ell+3}.
+  \sd H_t^0(\phi)\ge \left|\int\phi\right|\sqrt{V(t)}-C_\phi
+       \ge t^{\alpha/2}
 \]
-Taking $a=a_1$ in \eqref{powers19} gives the stronger eventual bound stated in Section~\ref{top}. The strict margin is needed to use $a_1$ itself.
+for all sufficiently large $t$ whenever $\int\phi\ne0$. This proves the theorem.
+\end{proof}
 
 \subsubsection*{Meaning for the large-$\vartheta$ kernel}
 For fixed smooth compactly supported tests $\phi,\psi$ of integral one, the covariance interpretation in \eqref{covaverage} gives
@@ -759,23 +664,27 @@ For fixed smooth compactly supported tests $\phi,\psi$ of integral one, the cova
   \iint \phi(x)\psi(y)\,C_1^\vartheta\big(e^{-\vartheta/2}(x-y)\big)
           \dd x\,\dd y=(1+o(1))V(e^\vartheta).
 \]
-Under that kernel representation the left side is eventually at least $\tfrac12 e^{a\vartheta}$ for each admissible variance power $a$ in Theorem~\ref{ten}. The test functions can have disjoint supports. The separations in the kernel still tend to zero. A bound at fixed nonzero separation would require additional information.
+Thus the hypotheses of Theorem~\ref{ten} and the kernel representation give an eventual lower bound of $\tfrac12 e^{\alpha\vartheta}$ for this integral. The test functions can have disjoint supports. The separations in the kernel still tend to zero. A bound at fixed nonzero separation would require additional information.
 
-\section{The preliminary power and its role}\label{intro}
-We now give the starting argument, independently of the preceding limit construction. Here and through Section~\ref{tested} use the notation of Section~\ref{top} and set $\flow=\flow^0$, $A(t)=1+\sqrt{V(t)}$. A superscript $\circ$ indicates subtraction of the mean.
-\begin{theorem}[Starting bound]\label{main}
-For all sufficiently large real $t$,
-\begin{equation}\label{power}
-              V(t)\ge t^{c_*},\qquad c_*=\frac{1}{49}.
-\end{equation}
-\end{theorem}
-\noindent The powers for variance and standard deviation differ by a factor of two,
+\section{Existence of large fluctuation scales}\label{intro}
+
+The proof of Proposition~\ref{limprop} needs a sequence of scales on which the lower cutoff in the definition of $d_m$ is inactive. We now prove precisely this input, independently of the limiting construction and of \eqref{rec10}. Through Section~\ref{tested} put $\flow=\flow^0$, $A(t)=1+\sqrt{V(t)}$ and $Y^\circ=Y-\E Y$.
+
+\begin{lemma}[Dyadic scales]\label{main}
+Fix $0<b<1/98$ and define $d_m$ as in Section~\ref{choose}. Then
 \[
- \liminf_{t\to\infty}\frac{\log V(t)}{\log t}\ge\frac{1}{49},
- \qquad
- \liminf_{t\to\infty}\frac{\log(\sd Y_t)}{\log t}\ge\frac{1}{98}.
+              \sup_{j\ge2}d_{2^j}=\infty.
 \]
-Theorem~\ref{ten} upgrades these bounds by passing to a limiting field.
+\end{lemma}
+
+\subsubsection*{Reduction to a contradiction at finite times}
+Suppose $d_m\le M$ at every dyadic $m\ge4$. The flat-end comparison in Section~\ref{pinsec} gives the second inequality of \eqref{dbound}, independently of this lemma. Hence, for every sufficiently large dyadic $t$,
+\begin{equation}\label{slowdyadic}
+        A(t)\le CMt^b\le 3t^{\sigma_*},\qquad \sigma_*=\frac1{98}.
+\end{equation}
+The strict inequality $b<\sigma_*$ absorbs $CM$. From this point on, we use only \eqref{slowdyadic} on these dyadic times. The score comparison in Section~\ref{finish} will contradict it. This is the only use of the score argument in the proof of Theorem~\ref{ten}.
+
+The passage to the tested height uses the following comparison, whose proof in Section~\ref{tested} is independent of the scale choice.
 
 \begin{corollary}[Tested height]\label{height}
 For the flat tested height constructed in Section~\ref{tested} and every real $\phi\in C_c^\infty(\R^2)$ with $\int\phi\ne0$,
@@ -783,11 +692,10 @@ For the flat tested height constructed in Section~\ref{tested} and every real $\
  \left|\sd H_t^0(\phi)-\left|\int\phi\right|\sqrt{V(t)}\right|\le C_\phi
  \qquad(t\ge8).
 \]
-In particular $\liminf_{t\to\infty}\log(\var H_t^0(\phi))/\log t\ge 1/49$.
 \end{corollary}
 
 \subsubsection*{The contradiction in two inequalities}
-Suppose $V(t)\le4t^{1/49}$ along an unbounded sequence of integers. We erase a short time interval and select a site $I$ where the two smoothed masses $p(I),q(I)$ have a large product. A predictor sees the left field and learns just the integer
+Assume \eqref{slowdyadic} and let $t$ tend to infinity through powers of two. We erase a short time interval and select a site $I$ where the two smoothed masses $p(I),q(I)$ have a large product. A predictor sees the left field and learns just the integer
 \[
                   a=\lfloor\log p(I)\rfloor+\lfloor\log q(I)\rfloor.
 \]
@@ -800,8 +708,8 @@ It then reads the right field from the far end toward the erased interval. We co
 The two constants are separated since $114\cdot0.01415=1.6131$.
 The Gaussian shifts in Section~\ref{trials} let a prediction at one site work throughout a small disk. The main difficulty is that one piece of random input may be used in many disks. Section~\ref{finish} controls this overlap by integrating in the logarithm of the radius.
 
-\subsubsection*{Reading the starting argument}
-The first three sections below give the properties of the model and the cost of removing a time interval. Section~\ref{crossing} relates the crossing to a variance bound. Sections~\ref{capacity}--\ref{finish} turn these estimates into the preliminary power. The proof of the upgrade also uses the box estimates of Section~\ref{pinsec} directly. Appendix~\ref{checks} checks the constants of the preliminary power, and Appendices~\ref{resolvent}--\ref{decay} supply the model-specific foundations.
+\subsubsection*{Organization of the proof}
+Sections~\ref{framework}--\ref{losssection} give the properties of the flow and the cost of erasing an interval. Section~\ref{crossing} relates a prediction at a crossing to the variance. Sections~\ref{capacity}--\ref{finish} derive the incompatible score bounds. Section~\ref{pinsec} supplies the box estimates used in \eqref{dbound}. Appendix~\ref{checks} checks the constants in the score argument. Appendices~\ref{resolvent}--\ref{decay} give the remaining facts about the model.
 
 \section{The flow and its basic properties}\label{framework}
 \subsection{Normalization by the heat equation}
@@ -1403,9 +1311,9 @@ Jensen bounds this from below by $\mu_t$ plus an error of norm $O(Q_t)$. For the
 \end{proof}
 
 \section{Path geometry under slow variance growth}\label{geometry}
-Suppose there are arbitrarily large integers $t$ with $V(t)\le4t^{c_*}$. Work along such a sequence with
+Continue the contradiction in Lemma~\ref{main}. Take $t$ dyadic and sufficiently large for \eqref{slowdyadic} to hold, with
 \[
-          n=\lfloor\log_2 t\rfloor,\quad A=A(t)\le3t^{1/98}.
+          n=\log_2 t,\qquad A=A(t)\le3t^{\sigma_*},\qquad \sigma_*=1/98.
 \]
 Extend the full sampled path $X$ constantly after $t$ to $2^{n+1}$. Use all intervals $J$ of positive length in $[0,2^{n+1}]$ with endpoints on the mesh of spacing $\omega_0=2^{-4n}$. Let $\Delta_J X$ denote the displacement on $J$.
 
@@ -1556,7 +1464,7 @@ The equality follows by conditioning the unnormalized measure on the two exterio
 
 On each side, open a gap of dyadic length $\Delta<\omega_0/2$ just after each mesh time from elapsed time strictly greater than one through the largest $s$ across all schedules, going away from the cut. Each mesh time is recorded at the end of the preceding random input. Elapsed time one is the start of the first input. The free gaps occupy original time, so the positions used in the running maximum are at their recorded times. Keep the retained path measure in each mesh cell as a separate independent input. For each schedule group them into independent layers between division times. The final input beyond the last gap is kept as well.
 
-Use superscript $\Delta$ for these modified scores, erased total and path law. The retained inputs are subintervals of the original flow. By the second composition rule of Section~\ref{framework} the modified path integrals are conditional means given those inputs. Choose a deterministic square $\Lambda$ of lattice sites centered up to rounding at zero, with dyadic side in $[2^{14}t^{1/2+d_*},2^{15}t^{1/2+d_*})$. It contains all success labels for large $t$ since $c_*/4<d_*$. Choose the gap length $\Delta$ at fixed $t$ so small that with probability at least $1-t^{-2}$,
+Use superscript $\Delta$ for these modified scores, erased total and path law. The retained inputs are subintervals of the original flow. By the second composition rule of Section~\ref{framework} the modified path integrals are conditional means given those inputs. Choose a deterministic square $\Lambda$ of lattice sites centered up to rounding at zero, with dyadic side in $[2^{14}t^{1/2+d_*},2^{15}t^{1/2+d_*})$. It contains all success labels for large $t$ since $\sigma_*/2<d_*$. Choose the gap length $\Delta$ at fixed $t$ so small that with probability at least $1-t^{-2}$,
 \begin{equation}\label{gap}
  |\log Z^\Delta-\log Z|,\quad |\log p^\Delta(b)-\log p(b)|,\quad
  |\log q^\Delta(b)-\log q(b)|\le1\qquad (b\in\Lambda).
@@ -1631,14 +1539,14 @@ Indeed at fixed original left data and a site $b$, the probabilities of retained
  &\le\log\left(\frac{9\#\Lambda\,\#\Kset}{\eta^2}
                     \sum_b\E u_{a,b}^2\right)\\
  &\le 3\log A+(2d_*+b_0)\log t+O(1)\\
- &\le \big(2.00004(3c_*/2+2d_*+b_0)\log2+o(1)\big)m .
+ &\le \big(2.00004(3\sigma_*+2d_*+b_0)\log2+o(1)\big)m .
 \end{align*}
-Here we used \eqref{goodcut} and $\#\Lambda\le Ct^{1+2d_*}$. The same calculation with $v_{a,b}$ gives $D_Q$. Dropping the level replaces $3c_*/2+2d_*+b_0$ by $c_*+2d_*$. The chain rule for the record conditional on $(I,N,\omega_Q)$ gives
+Here we used \eqref{goodcut} and $\#\Lambda\le Ct^{1+2d_*}$. The same calculation with $v_{a,b}$ gives $D_Q$. Dropping the level replaces $3\sigma_*+2d_*+b_0$ by $2\sigma_*+2d_*$. The chain rule for the record conditional on $(I,N,\omega_Q)$ gives
 \[
   D_T-D_Q\le\log\sum_{\mathcal L\in\cC_n}3^{O(\mathcal L)}
                 -(\esel O(\mathcal L))\log3\le 0.16890m-(\esel O(\mathcal L))\log3.
 \]
-Indeed the conditional log probability of the actual record under selection is nonpositive. This is why omissions can be combined with the alphabet size in \eqref{count}. Use $0.05659+0.16890<0.22550$. Finally the marginal density of the two inputs after selection is at most $3/\eta$. Adding the sum label costs at most $\log(O(w))$ since the two sets of levels are intervals. Thus $D_\Sigma\le(c_*/2+b_0)\log t+O(1)$, giving the last estimate in \eqref{KL}.
+Indeed the conditional log probability of the actual record under selection is nonpositive. This is why omissions can be combined with the alphabet size in \eqref{count}. Use $0.05659+0.16890<0.22550$. Finally the marginal density of the two inputs after selection is at most $3/\eta$. Adding the sum label costs at most $\log(O(w))$ since the two sets of levels are intervals. Thus $D_\Sigma\le(\sigma_*+b_0)\log t+O(1)$, giving the last estimate in \eqref{KL}.
 
 Two entropy facts will be used repeatedly. For a nonnegative test $W$ of reference mean at most one, Jensen applied to $W/(\dd\mu/\dd\nu)$ under $\mu$ gives $\E_\mu\log W\le\KL(\mu\Vert\nu)$. Also the relative entropy of successive observations is the sum of their expected conditional relative entropies. This follows by factoring the joint density into successive conditional densities and taking logarithms.
 
@@ -1848,7 +1756,7 @@ Apply \eqref{transferbound} with $m_0=e^{l-1}r^{-1/64}$ and $G=G_* R^2$. Jensen 
 This uses $\sqrt\epsilon<0.0681$ and \eqref{tablegain}. The slightly larger payoff in \eqref{movebound} is allowed by monotonicity.
 \end{proof}
 
-\section[Counting competing sites]{Counting competing sites and proving Theorem~\ref{main}}\label{finish}
+\section[Counting competing sites]{Counting competing sites and proving Lemma~\ref{main}}\label{finish}
 \subsection{A spatial descent through overlapping disks}
 Keep the finite families of trial radii of Section~\ref{geometry}. For the spatial comparison take a continuous phase $\zeta\in[0,1)$ and put
 \[
@@ -2185,7 +2093,7 @@ By Lemma~\ref{fractional}, conditionally on the past, the product of $R^{p_i}$ o
                   -\sum_{\rm trials}p_{N_s}H_{N_s}\right)\le1 .
 \end{equation}
 
-\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+\begin{proof}[Conclusion of the proof of Lemma~\ref{main}]
 Under selection, \eqref{site} and \eqref{gap} give
 \[
     e^a\ge e^{-2}p(I)q(I)\ge c Z^\Delta,\qquad a=K+N.
@@ -2201,13 +2109,7 @@ The entropy inequality with \eqref{super} and \eqref{KL} gives
 \[
   \esel\mathcal T(K+N)\le114D_\Sigma+o(1)\le1.6131m+o(1).
 \]
-This contradicts \eqref{lowertrial} since $m_R\ge m$. Thus $V(t)>4t^{1/49}$ for all sufficiently large integers.
-
-For real $t$ put $t'=\lfloor t\rfloor-1$. Erase $[t',t]$, of length in $[1,2)$. Its flat terminal weight makes the erased log exactly $Y_{t'}$. Lemma~\ref{cost} and the reverse triangle inequality yield
-\[
- \sqrt{V(t)}\ge\sqrt{V(t')}-C\ge 2(t')^{1/98}-C\ge t^{1/98}
-\]
-for large $t$. This proves \eqref{power}.
+Since $m_R\ge m$, the lower bound \eqref{lowertrial} exceeds $1.63m$. This contradicts the last display as $m\to\infty$. Thus the dyadic $d_m$ cannot be bounded, as asserted in Lemma~\ref{main}.
 \end{proof}
 
 \section{Comparison with the tested critical KPZ height}\label{tested}
@@ -2338,15 +2240,15 @@ The reverse triangle inequality proves the corollary.
 \end{proof}
 
 \subsection{Consequence for the covariance kernel}
-This final interpretation is optional. When the covariance of the flat height is represented by a locally integrable kernel $C_t^\vt(x-y)$, as in \cite[Theorem 1.4]{KPZ}, the tested bound has the following meaning. Corollary~\ref{height} applies the test after taking a logarithm and centering. For real $\phi,\psi\in C_c^\infty(\R^2)$ of integral one, put $t=e^\vt$. Then
+When the covariance of the flat height is represented by a locally integrable kernel $C_t^\vt(x-y)$, as in \cite[Theorem 1.4]{KPZ}, the tested bound has the following meaning. Corollary~\ref{height} applies the test after taking a logarithm and centering. For real $\phi,\psi\in C_c^\infty(\R^2)$ of integral one, put $t=e^\vt$. Then
 \begin{equation}\label{covaverage}
  \iint \phi(x)\psi(y) C_1^\vt\big(e^{-\vt/2}(x-y)\big)\dd x\dd y
        =V(t)+O_{\phi,\psi}\big(1+\sqrt{V(t)}\big).
 \end{equation}
-Indeed, by scaling as above (compare \cite[Proposition 1.8]{KPZ}), $H_t^0(\phi)$ has the law of $H_1^{\log t}(t\phi(\sqrt t\,\cdot))$, jointly for both tests. Changing variables identifies the integral with the covariance at time $t$. Apply Corollary~\ref{height} to $\phi,\psi,\phi+\psi$, square its estimates and polarize. By Theorem~\ref{main} the integral is asymptotic to $V(e^\vt)$, even for disjoint supports. Here all separations shrink with $\vt$. The behavior at a fixed nonzero separation remains outside this argument.
+Indeed, by scaling as above (compare \cite[Proposition 1.8]{KPZ}), $H_t^0(\phi)$ has the law of $H_1^{\log t}(t\phi(\sqrt t\,\cdot))$, jointly for both tests. Changing variables identifies the integral with the covariance at time $t$. Apply Corollary~\ref{height} to $\phi,\psi,\phi+\psi$, square its estimates and polarize. Under the counting hypothesis, Theorem~\ref{ten} gives $V(t)\to\infty$. Hence the integral is asymptotic to $V(e^\vt)$, even for disjoint supports. Here all separations shrink with $\vt$. The behavior at a fixed nonzero separation remains outside this argument.
 
 \section{Changing the size within a level}\label{matching}
-The next sections propose the stronger instance of \eqref{rec10} used in Theorem~\ref{ten}. We rely on the comparison lemmas, rules for the final intervals and induction in \cite{pathwise}. We first describe a uniform subdivision into six parts. Section~\ref{speeds} also subdivides two of the original levels before applying this rule. All parameters in these sections are local to the counting problem.
+The next sections propose the instance of \eqref{rec10} used in Theorem~\ref{ten}. We rely on the comparison lemmas, rules for the final intervals and induction in \cite{pathwise}. We first describe a uniform subdivision into six parts. Section~\ref{speeds} also subdivides two of the original levels before applying this rule. All parameters in these sections are local to the counting problem.
 
 We use the notation of the first of three comparisons in \cite[Sections 4--5]{pathwise}. On an interval $I$ of length $m$, write $t_j(I)$ for the length assigned to position $j$, and $H_j$ for the reference mass in a prior class. A prior class is determined by every record in use and is preserved by the changes. Put
 \[
@@ -2659,7 +2561,7 @@ Subject to this application of the comparison and induction lemmas, the resultin
        \frac{2\delta}{\ell+3}>
        \frac{2(3/4)}{48047/5000+3}=\frac{7500}{63047}.
 \]
-This supplies the strict margin required by \eqref{powers19} for the second part of Theorem~\ref{ten}. The computer check covers the finite inequalities. The implication from the modified comparisons to the count, and the construction and estimates for the heat flow, remain mathematical arguments subject to review.
+This supplies the strict margin required by \eqref{powers19} for Theorem~\ref{ten}. The computer check covers the finite inequalities. The implication from the modified comparisons to the count, and the construction and estimates for the heat flow, remain mathematical arguments subject to review.
 
 \appendix
 
