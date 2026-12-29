@@ -13,7 +13,7 @@ How fast do the fluctuations of the flat critical KPZ height grow in two space d
 Let $\mathcal Z^0$ be the critical planar stochastic heat flow. Start at time $1$ with the Gaussian density $g_1(x)=(2\pi)^{-1}\exp(-|x|^2/2)$ and integrate over the final position. Write
 
 $$
-V(t)=\operatorname{Var}\left(\log \mathcal Z^0_{1,t}(g_1,1)\right).
+V(t)=\mathrm{Var}\left(\log \mathcal Z^0_{1,t}(g_1,1)\right).
 $$
 
 Under the strengthened counting estimate in Theorem 1.1, the proposed lower bound for all sufficiently large real $t$ is
